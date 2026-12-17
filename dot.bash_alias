@@ -51,8 +51,9 @@ if have eza; then
 fi
 # @help Colore a saída de ps, df, ping etc. via grc quando instalado (só se for terminal).
 if have grc; then
+    # make: desabilitado do grc (era colorido o tempo todo). Para reativar, volte "make" na lista.
     for _cmd in as blkid df diff dig docker docker-compose du fdisk findmnt free g++ gas gcc \
-        getsebool id ifconfig ip iptables journalctl kubectl ld lsblk lsof lspci make mount \
+        getsebool id ifconfig ip iptables journalctl kubectl ld lsblk lsof lspci mount \
         mtr netstat ping ps semanage sockstat ss traceroute traceroute6; do
         [ "$_cmd" = ps ] && [ -n "${_PS_WRAPPED:-}" ] && continue
         case "$_cmd" in *+*) continue;; esac # g++ não é nome válido de função
