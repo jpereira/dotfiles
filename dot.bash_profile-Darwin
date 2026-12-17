@@ -86,8 +86,8 @@ brew-upgrade() {
     case "${1:-}" in -h|--help) dotfiles-help --exact "${FUNCNAME[0]}"; return;; esac
     _dotfiles-require "${FUNCNAME[0]}" brew || return
     brew update || return
-    brew upgrade || return
-    brew upgrade --cask --greedy || return
+    brew upgrade --yes || return
+    brew upgrade --cask --greedy --yes || return
     if command -v mas >/dev/null 2>&1; then
         mas upgrade || return
     fi
